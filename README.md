@@ -1,6 +1,6 @@
 # PulsePoll
 
-[![CI](https://github.com/ekanathan246-maker/pulsepoll/actions/workflows/ci.yml/badge.svg?branch=codex%2Fproduction-rebuild)](https://github.com/ekanathan246-maker/pulsepoll/actions/workflows/ci.yml?query=branch%3Acodex%2Fproduction-rebuild)
+[![CI](https://github.com/HXRIkumar/pulsepoll/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/HXRIkumar/pulsepoll/actions/workflows/ci.yml?query=branch%3Amain)
 
 PulsePoll turns one question into a shared live moment: create a poll, share a link or QR code, and watch versioned results move across every connected screen.
 
@@ -42,7 +42,7 @@ The synchronous vote request ends only after MongoDB commits. Redis work is asyn
 Prerequisite: Docker Desktop.
 
 ```bash
-git clone https://github.com/ekanathan246-maker/pulsepoll.git
+git clone https://github.com/HXRIkumar/pulsepoll.git
 cd pulsepoll
 docker compose up --build
 ```
