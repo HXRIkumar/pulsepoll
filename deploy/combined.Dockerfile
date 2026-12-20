@@ -11,7 +11,7 @@ COPY frontend/ ./
 RUN npm run build
 
 # 2) Build the Go backend
-FROM golang:1.27.1-alpine3.23@sha256:d9e2f2f07b10cc922da3e80e035c3058810b328d5aef82d2c63680967c5e2ec9 AS be
+FROM golang:1.27.5-alpine3.24@sha256:73ccbb50bd7aee45389a12248d61e76f144a841429551fd6208201b535b09868 AS be
 WORKDIR /be
 COPY backend/go.mod backend/go.sum ./
 RUN go mod download
