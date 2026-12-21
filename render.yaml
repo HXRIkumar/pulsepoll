@@ -1,8 +1,9 @@
 services:
   - type: web
-    name: pulsepoll
+    name: pulsepoll-hari
     runtime: docker
     plan: free
+    region: singapore
     dockerfilePath: deploy/combined.Dockerfile
     healthCheckPath: /api/readyz
     # Free instances auto-suspend when idle; wake time is ~30s on first request
@@ -17,8 +18,19 @@ services:
       - key: MONGO_URI
         sync: false
       - key: REDIS_URL
-        sync: false
+        fromService:
+          type: keyvalue
+          name: pulsepoll-redis
+          property: connectionString
       - key: FRONTEND_ORIGINS
         sync: false
       - key: PUBLIC_URL
         sync: false
+
+  # Free Render Key Value (Redis-compatible) on the private network.
+  # Its data does not survive a restart, which suits live poll fan-out.
+  - type: keyvalue
+    name: pulsepoll-redis
+    plan: free
+    region: singapore
+    ipAllowList: []
